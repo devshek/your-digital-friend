@@ -264,14 +264,14 @@ function PatientProfile() {
           <TabsContent value="case" className="mt-5">
             <div className="card-soft p-5">
               <Accordion type="multiple" defaultValue={["cc"]} className="w-full">
-                {[
+                {([
                   ["cc", "Chief Complaint", "chiefComplaint"],
                   ["hpi", "History of Present Illness", "presentIllness"],
                   ["pmh", "Past Medical History", "pastHistory"],
                   ["fh", "Family History", "familyHistory"],
                   ["mentals", "Mental / Emotional Symptoms", "mentals"],
                   ["pg", "Physical Generals", "physicalGenerals"],
-                ].map(([key, title, field]) => (
+                ] as const).map(([key, title, field]) => (
                   <AccordionItem key={key} value={key}>
                     <AccordionTrigger className="text-sm font-semibold">{title}</AccordionTrigger>
                     <AccordionContent>

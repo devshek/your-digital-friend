@@ -16,10 +16,12 @@ import { formatDate, inr, todayISO } from "@/lib/format";
 import type { Bill, Prescription, PrescriptionItem } from "@/data/types";
 
 export const Route = createFileRoute("/prescriptions/new")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    patientId: typeof search.patientId === "string" ? search.patientId : undefined,
-    refill: typeof search.refill === "string" ? search.refill : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { patientId?: string; refill?: string } => {
+    const out: { patientId?: string; refill?: string } = {};
+    if (typeof search["patientId"] === "string") out.patientId = search["patientId"];
+    if (typeof search["refill"] === "string") out.refill = search["refill"];
+    return out;
+  },
   head: () => ({
     meta: [
       { title: "Prescription builder — HomeoCare Clinic Manager" },
