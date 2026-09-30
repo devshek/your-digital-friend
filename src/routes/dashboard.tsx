@@ -124,7 +124,7 @@ function Dashboard() {
             </Button>
             {isDoctor && (
               <Button asChild className="rounded-xl">
-                <Link to="/prescriptions/new">
+                <Link to="/prescriptions/new" search={{}}>
                   <Plus className="mr-2 h-4 w-4" /> New Prescription
                 </Link>
               </Button>
