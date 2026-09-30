@@ -72,7 +72,7 @@ function Inventory() {
   };
 
   const save = () => {
-    if (!form.name.trim()) return toast.error("Medicine name is required");
+    if (!form.name.trim()) { toast.error("Medicine name is required"); return; }
     const payload = {
       name: form.name.trim(),
       potencies: form.potencies.split(",").map((p) => p.trim()).filter(Boolean),

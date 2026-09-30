@@ -202,7 +202,7 @@ function BillDetail() {
                 variant="outline"
                 className="w-full rounded-xl"
                 onClick={() => {
-                  if (!charge.label.trim() || !charge.rate) return toast.error("Add a description and rate");
+                  if (!charge.label.trim() || !charge.rate) { toast.error("Add a description and rate"); return; }
                   addBillItem(bill.id, charge.label.trim(), Number(charge.qty) || 1, Number(charge.rate));
                   setCharge({ label: "", qty: "1", rate: "" });
                   toast.success("Charge added");

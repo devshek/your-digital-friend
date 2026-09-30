@@ -81,7 +81,7 @@ function Billing() {
               <Button
                 className="rounded-xl"
                 onClick={() => {
-                  if (!manualPatient) return toast.error("Select a patient");
+                  if (!manualPatient) { toast.error("Select a patient"); return; }
                   const bill = createManualBill(manualPatient);
                   setOpen(false);
                   toast.success(`Bill ${bill.invoiceNo} created`);

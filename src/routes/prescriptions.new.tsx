@@ -86,9 +86,9 @@ function Builder() {
     setItems((rows) => rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
   const handleSave = () => {
-    if (!patient) return toast.error("Select a patient first");
+    if (!patient) { toast.error("Select a patient first"); return; }
     const valid = items.filter((i) => i.medicineId);
-    if (valid.length === 0) return toast.error("Add at least one medicine");
+    if (valid.length === 0) { toast.error("Add at least one medicine"); return; }
     const result = savePrescription({
       patientId: patient.id,
       items: valid,
@@ -378,7 +378,7 @@ function Builder() {
                 variant="outline"
                 onClick={() => {
                   const valid = items.filter((i) => i.medicineId);
-                  if (!templateName.trim() || valid.length === 0) return toast.error("Name the template and add medicines");
+                  if (!templateName.trim() || valid.length === 0) { toast.error("Name the template and add medicines"); return; }
                   saveTemplate(templateName.trim(), valid);
                   setTemplateName("");
                   toast.success("Template saved");

@@ -166,7 +166,7 @@ function SettingsPage() {
             <Button
               className="rounded-xl"
               onClick={() => {
-                if (!newStaff.name.trim() || !newStaff.email.trim()) return toast.error("Enter a name and email");
+                if (!newStaff.name.trim() || !newStaff.email.trim()) { toast.error("Enter a name and email"); return; }
                 addStaff(newStaff.name.trim(), newStaff.email.trim());
                 setNewStaff({ name: "", email: "" });
                 toast.success("Receptionist login created");
