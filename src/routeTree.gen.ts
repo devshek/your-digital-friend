@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FollowUpsRouteImport } from './routes/follow-ups'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as InventoryRouteImport } from './routes/inventory'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as BillingIndexRouteImport } from './routes/billing.index'
+import { Route as BillingIdRouteImport } from './routes/billing.$id'
+import { Route as PatientsIndexRouteImport } from './routes/patients.index'
+import { Route as PatientsIdRouteImport } from './routes/patients.$id'
+import { Route as PatientsNewRouteImport } from './routes/patients.new'
+import { Route as PrescriptionsNewRouteImport } from './routes/prescriptions.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FollowUpsRoute = FollowUpsRouteImport.update({
+  id: '/follow-ups',
+  path: '/follow-ups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingIndexRoute = BillingIndexRouteImport.update({
+  id: '/billing/',
+  path: '/billing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingIdRoute = BillingIdRouteImport.update({
+  id: '/billing/$id',
+  path: '/billing/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientsIndexRoute = PatientsIndexRouteImport.update({
+  id: '/patients/',
+  path: '/patients/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientsIdRoute = PatientsIdRouteImport.update({
+  id: '/patients/$id',
+  path: '/patients/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientsNewRoute = PatientsNewRouteImport.update({
+  id: '/patients/new',
+  path: '/patients/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrescriptionsNewRoute = PrescriptionsNewRouteImport.update({
+  id: '/prescriptions/new',
+  path: '/prescriptions/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/follow-ups': typeof FollowUpsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/inventory': typeof InventoryRoute
+  '/settings': typeof SettingsRoute
+  '/billing/$id': typeof BillingIdRoute
+  '/patients/$id': typeof PatientsIdRoute
+  '/patients/new': typeof PatientsNewRoute
+  '/prescriptions/new': typeof PrescriptionsNewRoute
+  '/billing/': typeof BillingIndexRoute
+  '/patients/': typeof PatientsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/follow-ups': typeof FollowUpsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/inventory': typeof InventoryRoute
+  '/settings': typeof SettingsRoute
+  '/billing/$id': typeof BillingIdRoute
+  '/patients/$id': typeof PatientsIdRoute
+  '/patients/new': typeof PatientsNewRoute
+  '/prescriptions/new': typeof PrescriptionsNewRoute
+  '/billing': typeof BillingIndexRoute
+  '/patients': typeof PatientsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/follow-ups': typeof FollowUpsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/inventory': typeof InventoryRoute
+  '/settings': typeof SettingsRoute
+  '/billing/$id': typeof BillingIdRoute
+  '/patients/$id': typeof PatientsIdRoute
+  '/patients/new': typeof PatientsNewRoute
+  '/prescriptions/new': typeof PrescriptionsNewRoute
+  '/billing/': typeof BillingIndexRoute
+  '/patients/': typeof PatientsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/follow-ups'
+    | '/forgot-password'
+    | '/inventory'
+    | '/settings'
+    | '/billing/$id'
+    | '/patients/$id'
+    | '/patients/new'
+    | '/prescriptions/new'
+    | '/billing/'
+    | '/patients/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/follow-ups'
+    | '/forgot-password'
+    | '/inventory'
+    | '/settings'
+    | '/billing/$id'
+    | '/patients/$id'
+    | '/patients/new'
+    | '/prescriptions/new'
+    | '/billing'
+    | '/patients'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/follow-ups'
+    | '/forgot-password'
+    | '/inventory'
+    | '/settings'
+    | '/billing/$id'
+    | '/patients/$id'
+    | '/patients/new'
+    | '/prescriptions/new'
+    | '/billing/'
+    | '/patients/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  FollowUpsRoute: typeof FollowUpsRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  InventoryRoute: typeof InventoryRoute
+  SettingsRoute: typeof SettingsRoute
+  BillingIdRoute: typeof BillingIdRoute
+  PatientsIdRoute: typeof PatientsIdRoute
+  PatientsNewRoute: typeof PatientsNewRoute
+  PrescriptionsNewRoute: typeof PrescriptionsNewRoute
+  BillingIndexRoute: typeof BillingIndexRoute
+  PatientsIndexRoute: typeof PatientsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/follow-ups': {
+      id: '/follow-ups'
+      path: '/follow-ups'
+      fullPath: '/follow-ups'
+      preLoaderRoute: typeof FollowUpsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing/': {
+      id: '/billing/'
+      path: '/billing'
+      fullPath: '/billing/'
+      preLoaderRoute: typeof BillingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing/$id': {
+      id: '/billing/$id'
+      path: '/billing/$id'
+      fullPath: '/billing/$id'
+      preLoaderRoute: typeof BillingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patients/': {
+      id: '/patients/'
+      path: '/patients'
+      fullPath: '/patients/'
+      preLoaderRoute: typeof PatientsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patients/$id': {
+      id: '/patients/$id'
+      path: '/patients/$id'
+      fullPath: '/patients/$id'
+      preLoaderRoute: typeof PatientsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patients/new': {
+      id: '/patients/new'
+      path: '/patients/new'
+      fullPath: '/patients/new'
+      preLoaderRoute: typeof PatientsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prescriptions/new': {
+      id: '/prescriptions/new'
+      path: '/prescriptions/new'
+      fullPath: '/prescriptions/new'
+      preLoaderRoute: typeof PrescriptionsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  FollowUpsRoute: FollowUpsRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  InventoryRoute: InventoryRoute,
+  SettingsRoute: SettingsRoute,
+  BillingIdRoute: BillingIdRoute,
+  PatientsIdRoute: PatientsIdRoute,
+  PatientsNewRoute: PatientsNewRoute,
+  PrescriptionsNewRoute: PrescriptionsNewRoute,
+  BillingIndexRoute: BillingIndexRoute,
+  PatientsIndexRoute: PatientsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
