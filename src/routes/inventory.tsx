@@ -195,7 +195,7 @@ function Inventory() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete {confirm?.name}?</AlertDialogTitle>
-            <AlertDialogDescription>This removes the medicine from the demo inventory.</AlertDialogDescription>
+            <AlertDialogDescription>This removes the medicine from the inventory.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>

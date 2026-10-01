@@ -15,9 +15,9 @@ import {
   Sun,
   UserPlus,
   Users,
-  X,
 } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -48,16 +48,6 @@ const NAV = [
   { to: "/follow-ups", label: "Follow-Ups", icon: CalendarClock, feature: "followUp" },
   { to: "/settings", label: "Settings", icon: SettingsIcon, feature: "settings" },
 ] as const;
-
-const STEPS = [
-  "Register a patient — a reg. no. like HH-0026 is generated",
-  "Open the profile and record the case history",
-  "Write a prescription from the inventory",
-  "Stock is deducted automatically",
-  "A bill is generated with your fee settings",
-  "Collect payment and print the receipt",
-  "Set a follow-up date — it shows on the dashboard",
-];
 
 function SidebarNav({ onNavigate, collapsed }: { onNavigate?: () => void; collapsed: boolean }) {
   const role = useClinic((s) => s.role);
@@ -193,46 +183,24 @@ function Notifications() {
   );
 }
 
-function DemoBanner() {
-  const dismissed = useClinic((s) => s.demoBannerDismissed);
-  const dismiss = useClinic((s) => s.dismissBanner);
-  const [step, setStep] = useState(0);
-  if (dismissed) return null;
-  return (
-    <div className="no-print flex flex-wrap items-center gap-3 border-b border-gold/30 bg-gold-soft px-4 py-2.5 text-sm text-gold-foreground md:px-8">
-      <Badge className="bg-gold text-gold-foreground hover:bg-gold">Demo Mode</Badge>
-      <span className="flex-1 min-w-[12rem]">
-        Step {step + 1} of 7 — {STEPS[step]}
-      </span>
-      <div className="flex items-center gap-1">
-        <Button
-          size="sm"
-          variant="ghost"
-          className="h-7"
-          onClick={() => setStep((s) => (s - 1 + STEPS.length) % STEPS.length)}
-        >
-          Back
-        </Button>
-        <Button size="sm" variant="ghost" className="h-7" onClick={() => setStep((s) => (s + 1) % STEPS.length)}>
-          Next
-        </Button>
-        <Button size="icon" variant="ghost" className="h-7 w-7" aria-label="Dismiss demo guide" onClick={dismiss}>
-          <X className="h-4 w-4" />
-        </Button>
-      </div>
-    </div>
-  );
+export async function signOutEverywhere() {
+  await supabase.auth.signOut();
+  useClinic.getState().clear();
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   const navigate = useNavigate();
-  const { role, loggedIn, setRole, logout, dark, toggleDark, staff } = useClinic();
+  const { role, loggedIn, loaded, dark, toggleDark, userName } = useClinic();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  if (!hydrated) {
+  useEffect(() => {
+    if (hydrated && loaded && !loggedIn) navigate({ to: "/", replace: true });
+  }, [hydrated, loaded, loggedIn, navigate]);
+
+  if (!hydrated || !loaded || !loggedIn) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <Logo />
@@ -240,17 +208,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!loggedIn) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center">
-        <Logo />
-        <p className="text-sm text-muted-foreground">Please sign in to view the clinic workspace.</p>
-        <Button onClick={() => navigate({ to: "/" })}>Go to login</Button>
-      </div>
-    );
-  }
-
-  const me = staff.find((s) => s.role === role) ?? staff[0]!;
+  const meName = userName || "Staff";
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -281,12 +239,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Menu className="h-4 w-4" />
             </Button>
           )}
-          {!collapsed && (
-            <div className="rounded-xl bg-primary-soft p-3 text-xs text-primary-soft-foreground">
-              <p className="font-semibold">Front-end demo</p>
-              <p className="mt-1 opacity-80">All data lives in your browser session.</p>
-            </div>
-          )}
         </div>
       </aside>
 
@@ -312,24 +264,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Button>
           <GlobalSearch />
           <div className="ml-auto flex items-center gap-1.5">
-            <div className="hidden items-center gap-1 rounded-xl bg-secondary p-1 sm:flex">
-              {(["doctor", "receptionist"] as const).map((r) => (
-                <button
-                  key={r}
-                  onClick={() => {
-                    setRole(r);
-                    if (r === "receptionist" && ["/settings", "/prescriptions/new"].some((p) => pathname.startsWith(p)))
-                      navigate({ to: "/dashboard" });
-                  }}
-                  className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-colors",
-                    role === r ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
             <Button variant="ghost" size="icon" className="rounded-xl" aria-label="Toggle theme" onClick={toggleDark}>
               {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
             </Button>
@@ -339,30 +273,27 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <button className="flex items-center gap-2 rounded-xl px-1.5 py-1 hover:bg-secondary" aria-label="User menu">
                   <Avatar className="h-8 w-8">
                     <AvatarFallback className="bg-primary text-xs text-primary-foreground">
-                      {initials(me.name)}
+                      {initials(meName)}
                     </AvatarFallback>
                   </Avatar>
                   <span className="hidden text-left leading-tight sm:block">
-                    <span className="block text-xs font-semibold">{me.name}</span>
+                    <span className="block text-xs font-semibold">{meName}</span>
                     <span className="block text-[11px] capitalize text-muted-foreground">{role}</span>
                   </span>
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-52">
                 <DropdownMenuLabel className="flex items-center justify-between">
-                  {me.name}
+                  {meName}
                   <Badge variant="secondary" className="capitalize">
                     {role}
                   </Badge>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setRole(role === "doctor" ? "receptionist" : "doctor")}>
-                  Switch to {role === "doctor" ? "Receptionist" : "Doctor"}
-                </DropdownMenuItem>
                 <DropdownMenuItem
-                  onClick={() => {
-                    logout();
-                    navigate({ to: "/" });
+                  onClick={async () => {
+                    await signOutEverywhere();
+                    navigate({ to: "/", replace: true });
                   }}
                 >
                   <LogOut className="mr-2 h-4 w-4" /> Sign out
@@ -371,8 +302,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </DropdownMenu>
           </div>
         </header>
-
-        <DemoBanner />
 
         <AnimatePresence mode="wait">
           <motion.main
