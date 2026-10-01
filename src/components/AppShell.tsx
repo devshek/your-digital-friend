@@ -15,9 +15,9 @@ import {
   Sun,
   UserPlus,
   Users,
-  X,
 } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -48,16 +48,6 @@ const NAV = [
   { to: "/follow-ups", label: "Follow-Ups", icon: CalendarClock, feature: "followUp" },
   { to: "/settings", label: "Settings", icon: SettingsIcon, feature: "settings" },
 ] as const;
-
-const STEPS = [
-  "Register a patient — a reg. no. like HH-0026 is generated",
-  "Open the profile and record the case history",
-  "Write a prescription from the inventory",
-  "Stock is deducted automatically",
-  "A bill is generated with your fee settings",
-  "Collect payment and print the receipt",
-  "Set a follow-up date — it shows on the dashboard",
-];
 
 function SidebarNav({ onNavigate, collapsed }: { onNavigate?: () => void; collapsed: boolean }) {
   const role = useClinic((s) => s.role);
@@ -312,8 +302,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </DropdownMenu>
           </div>
         </header>
-
-        <DemoBanner />
 
         <AnimatePresence mode="wait">
           <motion.main
