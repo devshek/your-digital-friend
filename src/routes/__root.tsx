@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { useClinic } from "@/store/clinic";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -80,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "HomeoCare Clinic Manager" },
-      { name: "description", content: "Clinic management demo for a homeopathy practice." },
+      { name: "description", content: "Clinic management for a homeopathy practice." },
       { name: "author", content: "HomeoCare Clinic" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -124,12 +125,25 @@ function ThemeSync() {
   return null;
 }
 
+function AuthSync() {
+  useEffect(() => {
+    void useClinic.getState().loadAll();
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_IN" || event === "USER_UPDATED") void useClinic.getState().loadAll();
+      if (event === "SIGNED_OUT") useClinic.getState().clear();
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeSync />
+      <AuthSync />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster position="top-right" richColors />
