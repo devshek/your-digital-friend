@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LeafMark } from "@/components/Logo";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/forgot-password")({
   head: () => ({
@@ -36,7 +38,7 @@ function ForgotPassword() {
             <CheckCircle2 className="mt-5 h-8 w-8 text-success" strokeWidth={1.6} />
             <h1 className="mt-3 font-display text-2xl">Check your inbox</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              If an account exists for {email || "that address"}, we've sent a reset link. It expires in 30 minutes.
+              If an account exists for {email || "that address"}, we've sent a reset link.
             </p>
           </>
         ) : (
@@ -47,8 +49,15 @@ function ForgotPassword() {
             </p>
             <form
               className="mt-6 space-y-4"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
+                const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+                  redirectTo: `${window.location.origin}/reset-password`,
+                });
+                if (error) {
+                  toast.error(error.message);
+                  return;
+                }
                 setSent(true);
               }}
             >
@@ -62,7 +71,7 @@ function ForgotPassword() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@homeocare.in"
+                    placeholder="you@clinic.com"
                     className="pl-9"
                   />
                 </div>

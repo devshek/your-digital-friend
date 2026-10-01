@@ -14,6 +14,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FollowUpsRouteImport } from './routes/follow-ups'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InventoryRouteImport } from './routes/inventory'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as BillingIndexRouteImport } from './routes/billing.index'
 import { Route as BillingIdRouteImport } from './routes/billing.$id'
@@ -45,6 +46,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const InventoryRoute = InventoryRouteImport.update({
   id: '/inventory',
   path: '/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/follow-ups': typeof FollowUpsRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/inventory': typeof InventoryRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/billing/$id': typeof BillingIdRoute
   '/patients/$id': typeof PatientsIdRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/follow-ups': typeof FollowUpsRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/inventory': typeof InventoryRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/billing/$id': typeof BillingIdRoute
   '/patients/$id': typeof PatientsIdRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/follow-ups': typeof FollowUpsRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/inventory': typeof InventoryRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/billing/$id': typeof BillingIdRoute
   '/patients/$id': typeof PatientsIdRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/follow-ups'
     | '/forgot-password'
     | '/inventory'
+    | '/reset-password'
     | '/settings'
     | '/billing/$id'
     | '/patients/$id'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/follow-ups'
     | '/forgot-password'
     | '/inventory'
+    | '/reset-password'
     | '/settings'
     | '/billing/$id'
     | '/patients/$id'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/follow-ups'
     | '/forgot-password'
     | '/inventory'
+    | '/reset-password'
     | '/settings'
     | '/billing/$id'
     | '/patients/$id'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   FollowUpsRoute: typeof FollowUpsRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   InventoryRoute: typeof InventoryRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   BillingIdRoute: typeof BillingIdRoute
   PatientsIdRoute: typeof PatientsIdRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory'
       fullPath: '/inventory'
       preLoaderRoute: typeof InventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   FollowUpsRoute: FollowUpsRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   InventoryRoute: InventoryRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   BillingIdRoute: BillingIdRoute,
   PatientsIdRoute: PatientsIdRoute,
